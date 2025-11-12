@@ -3,34 +3,34 @@ import pygame
 from pygame.locals import *
 import random
 
-# ---------- Font helper (Korean-safe) ----------
+# ---------- 한글 폰트 헬퍼 ----------
 KOREAN_FONT_FILES = [
-    # Prefer a local TTF next to the script (download one of these if possible)
+    # 로컬 TTF 파일 경로 (가능하면 다운로드해서 사용)
     "NotoSansKR-Regular.ttf",
     "NanumGothic.ttf",
     "NanumBarunGothic.ttf",
-    "malgun.ttf",  # Windows Malgun Gothic
-    # macOS system paths (ttc often works too)
+    "malgun.ttf",  # 윈도우 맑은고딕
+    # macOS 시스템 폰트 경로 (ttc도 작동함)
     "/System/Library/Fonts/AppleSDGothicNeo.ttc",
     "/Library/Fonts/AppleSDGothicNeo.ttc",
 ]
 
 KOREAN_FONT_NAMES = [
-    # SysFont names to try if no file is found
+    # 파일이 없을 때 시도할 시스템 폰트 이름들
     "Apple SD Gothic Neo",   # macOS
     "NanumGothic",
     "Noto Sans CJK KR",
-    "Malgun Gothic",         # Windows
+    "Malgun Gothic",         # 윈도우
 ]
 
 def load_korean_font(size: int) -> pygame.font.Font:
     """
-    Try to load a font that supports Hangul. Priority:
-    1) Local TTF/TTC in working dir or known paths
-    2) SysFont by common Korean font names
-    3) Default font (may show tofu squares)
+    한글을 지원하는 폰트를 로드합니다. 우선순위:
+    1) 작업 디렉토리 또는 알려진 경로의 로컬 TTF/TTC
+    2) 일반적인 한글 폰트 이름으로 시스템 폰트 시도
+    3) 기본 폰트 (한글이 깨질 수 있음)
     """
-    # 1) Check local / known file paths
+    # 1) 로컬 / 알려진 파일 경로 확인
     for path in KOREAN_FONT_FILES:
         if os.path.isfile(path):
             try:
@@ -38,21 +38,21 @@ def load_korean_font(size: int) -> pygame.font.Font:
             except Exception:
                 pass
 
-    # 2) Try sysfont by name
+    # 2) 이름으로 시스템 폰트 시도
     for name in KOREAN_FONT_NAMES:
         try:
             f = pygame.font.SysFont(name, size)
-            # SysFont always returns something; verify it can render Hangul by a quick try
-            # (rendering won't hard-fail here, but we keep it simple)
+            # SysFont는 항상 무언가를 반환하지만, 간단하게 유지
+            # 한글 렌더링 가능 여부는 별도로 확인 안 함
             return f
         except Exception:
             pass
 
-    # 3) Fallback (may not support Hangul)
+    # 3) 폴백 (한글을 지원하지 않을 수 있음)
     return pygame.font.Font(None, size)
 
 
-# ---------- Snake Game ----------
+# ---------- 뱀 게임 ----------
 class SnakeGame:
     def __init__(self):
         self._running = True
@@ -84,7 +84,7 @@ class SnakeGame:
         self.clock = None
         self.speed = 10  # FPS (점점 증가)
 
-        # Fonts (set in on_init)
+        # 폰트들 (on_init에서 설정됨)
         self.font24 = None
         self.font36 = None
         self.font72 = None
@@ -108,7 +108,7 @@ class SnakeGame:
         pygame.display.set_caption("🐍 뱀 게임")
         self.clock = pygame.time.Clock()
 
-        # Load fonts that support Hangul
+        # 한글을 지원하는 폰트 로드
         self.font24 = load_korean_font(24)
         self.font36 = load_korean_font(36)
         self.font72 = load_korean_font(72)
@@ -247,7 +247,7 @@ class SnakeGame:
                 elif self.direction == "UP":
                     pygame.draw.circle(self._display_surf, (0, 0, 0), (center_x - 3, center_y - 4), eye_size)
                     pygame.draw.circle(self._display_surf, (0, 0, 0), (center_x + 3, center_y - 4), eye_size)
-                else:  # DOWN
+                else:  # 아래쪽
                     pygame.draw.circle(self._display_surf, (0, 0, 0), (center_x - 3, center_y + 4), eye_size)
                     pygame.draw.circle(self._display_surf, (0, 0, 0), (center_x + 3, center_y + 4), eye_size)
             else:  # 몸통
